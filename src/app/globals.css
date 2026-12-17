@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 20 14% 10%;
+    --card: 0 0% 100%;
+    --primary: 0 59% 30%;
+    --primary-foreground: 40 33% 97%;
+    --accent: 25 90% 35%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 40 20% 92%;
+    --muted-foreground: 20 8% 36%;
+    --destructive: 0 72% 40%;
+    --success: 142 64% 24%;
+    --border: 30 15% 82%;
+    --ring: 0 59% 30%;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 20 14% 8%;
+      --foreground: 40 20% 92%;
+      --card: 20 12% 11%;
+      --primary: 0 70% 68%;
+      --primary-foreground: 20 14% 8%;
+      --accent: 32 90% 60%;
+      --accent-foreground: 20 14% 8%;
+      --muted: 20 10% 16%;
+      --muted-foreground: 30 10% 70%;
+      --destructive: 0 80% 66%;
+      --success: 142 55% 55%;
+      --border: 20 8% 24%;
+      --ring: 0 70% 68%;
+      color-scheme: dark;
+    }
+  }
+
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background font-sans text-foreground antialiased; line-height: 1.65; }
+  /* Gujarati script needs a little more line height than Latin */
+  :lang(gu) h1, :lang(gu) h2, :lang(gu) h3 { line-height: 1.45; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
